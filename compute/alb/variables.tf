@@ -116,3 +116,30 @@ variable "waf_web_acl_arn" {
   type        = string
   default     = ""
 }
+
+# ============================================================================================
+#                                      Logging and hardening
+# ============================================================================================
+variable "access_logs_bucket" {
+  description = "S3 bucket for ALB access logs. Empty disables access logging. The bucket must use SSE-S3 and allow ELB log delivery"
+  type        = string
+  default     = ""
+}
+
+variable "access_logs_prefix" {
+  description = "Key prefix for ALB access logs in access_logs_bucket (ELB appends AWSLogs/<account>/elasticloadbalancing/...)"
+  type        = string
+  default     = ""
+}
+
+variable "drop_invalid_header_fields" {
+  description = "Drop HTTP headers whose names are not valid (anything but letters, digits and hyphens) before they reach targets"
+  type        = bool
+  default     = false
+}
+
+variable "default_not_found" {
+  description = "Make the HTTPS listener's default action a fixed 404 instead of forwarding to this module's target group. Hosts the target group serves then need their own listener rules"
+  type        = bool
+  default     = false
+}

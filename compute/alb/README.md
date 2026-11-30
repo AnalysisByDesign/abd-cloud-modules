@@ -57,9 +57,13 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
+| <a name="input_access_logs_bucket"></a> [access\_logs\_bucket](#input\_access\_logs\_bucket) | S3 bucket for ALB access logs. Empty disables access logging. The bucket must use SSE-S3 and allow ELB log delivery | `string` | `""` | no |
+| <a name="input_access_logs_prefix"></a> [access\_logs\_prefix](#input\_access\_logs\_prefix) | Key prefix for ALB access logs in access\_logs\_bucket (ELB appends AWSLogs/<account>/elasticloadbalancing/...) | `string` | `""` | no |
 | <a name="input_acm_arn"></a> [acm\_arn](#input\_acm\_arn) | SSL cert ARN to add to listener. | `string` | n/a | yes |
 | <a name="input_alb_tags"></a> [alb\_tags](#input\_alb\_tags) | Additional tags for the LB | `map(string)` | `{}` | no |
 | <a name="input_common_tags"></a> [common\_tags](#input\_common\_tags) | A map of tags to add to all resources | `map(string)` | n/a | yes |
+| <a name="input_default_not_found"></a> [default\_not\_found](#input\_default\_not\_found) | Make the HTTPS listener's default action a fixed 404 instead of forwarding to this module's target group. Hosts the target group serves then need their own listener rules | `bool` | `false` | no |
+| <a name="input_drop_invalid_header_fields"></a> [drop\_invalid\_header\_fields](#input\_drop\_invalid\_header\_fields) | Drop HTTP headers whose names are not valid (anything but letters, digits and hyphens) before they reach targets | `bool` | `false` | no |
 | <a name="input_healthy_threshold"></a> [healthy\_threshold](#input\_healthy\_threshold) | The number of consecutive health checks successes required before considering an unhealthy target healthy. | `string` | `"2"` | no |
 | <a name="input_internal"></a> [internal](#input\_internal) | Is this ALB internal | `bool` | `false` | no |
 | <a name="input_interval"></a> [interval](#input\_interval) | The approximate amount of time, in seconds, between health checks of an individual target. | `string` | `"60"` | no |

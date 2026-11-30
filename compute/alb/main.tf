@@ -8,11 +8,16 @@ resource "aws_alb" "this" {
   security_groups    = var.security_group_ids
   subnets            = var.subnet_ids
 
-  #  access_logs {
-  #    bucket  = "${aws_s3_bucket.lb_logs.bucket}"
-  #    prefix  = "test-lb"
-  #    enabled = true
-  #  }
+  drop_invalid_header_fields = var.drop_invalid_header_fields
+
+  dynamic "access_logs" {
+    for_each = var.access_logs_bucket != "" ? [true] : []
+    content {
+      bucket  = var.access_logs_bucket
+      prefix  = var.access_logs_prefix
+      enabled = true
+    }
+  }
 
   tags = merge(var.common_tags, var.alb_tags, { Name = var.name })
 }
@@ -40,9 +45,20 @@ resource "aws_alb_listener" "actual" {
   ssl_policy        = var.ssl_policy
   certificate_arn   = var.acm_arn
 
+  # Forward to this module's target group, or (default_not_found) answer 404 so that only
+  # requests matching a host-header rule reach a target.
   default_action {
-    type             = "forward"
-    target_group_arn = aws_alb_target_group.this.arn
+    type             = var.default_not_found ? "fixed-response" : "forward"
+    target_group_arn = var.default_not_found ? null : aws_alb_target_group.this.arn
+
+    dynamic "fixed_response" {
+      for_each = var.default_not_found ? [true] : []
+      content {
+        content_type = "text/plain"
+        message_body = "Not found"
+        status_code  = "404"
+      }
+    }
   }
 }
 
