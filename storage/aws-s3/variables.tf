@@ -101,3 +101,14 @@ variable "sse_algorithm" {
     error_message = "sse_algorithm must be aws:kms or AES256."
   }
 }
+
+variable "kms_deletion_window_in_days" {
+  description = "Days between scheduling the bucket's KMS key for deletion (destroy, or a switch to AES256) and it being deleted. Cancel within this window with kms cancel-key-deletion"
+  type        = number
+  default     = 30
+
+  validation {
+    condition     = var.kms_deletion_window_in_days >= 7 && var.kms_deletion_window_in_days <= 30
+    error_message = "kms_deletion_window_in_days must be between 7 and 30 (the KMS limits)."
+  }
+}
