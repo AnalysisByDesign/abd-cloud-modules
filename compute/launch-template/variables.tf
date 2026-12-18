@@ -90,3 +90,9 @@ variable "metadata_http_put_response_hop_limit" {
   type        = number
   default     = null
 }
+
+variable "detailed_monitoring" {
+  description = "1-minute EC2 detailed monitoring, billed like custom metrics. Off: basic 5-minute metrics, free. Status checks are 1-minute either way"
+  type        = bool
+  default     = false
+}
