@@ -156,7 +156,7 @@ resource "aws_kms_key" "bucket" {
   count = var.sse_algorithm == "aws:kms" ? 1 : 0
 
   description             = format("%s - S3 Bucket encryption key", var.name)
-  deletion_window_in_days = 10
+  deletion_window_in_days = var.kms_deletion_window_in_days
 }
 
 # Bucket policy applied after public access block to avoid conflicts

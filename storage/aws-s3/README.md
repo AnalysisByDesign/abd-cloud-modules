@@ -82,6 +82,7 @@ No modules.
 | <a name="input_enable_mfa_delete"></a> [enable\_mfa\_delete](#input\_enable\_mfa\_delete) | Require an MFA device to delete versioned objects | `bool` | `false` | no |
 | <a name="input_enable_versioning"></a> [enable\_versioning](#input\_enable\_versioning) | Enable S3 object versioning | `bool` | `false` | no |
 | <a name="input_force_destroy"></a> [force\_destroy](#input\_force\_destroy) | Forcibly destroy all objects when removing the bucket | `bool` | `false` | no |
+| <a name="input_kms_deletion_window_in_days"></a> [kms\_deletion\_window\_in\_days](#input\_kms\_deletion\_window\_in\_days) | Days between scheduling the bucket's KMS key for deletion (destroy, or a switch to AES256) and it being deleted. Cancel within this window with kms cancel-key-deletion | `number` | `30` | no |
 | <a name="input_lifecycle_rule"></a> [lifecycle\_rule](#input\_lifecycle\_rule) | List of lifecycle rule objects. Each object requires: id, enabled. Optional: expiration, noncurrent\_version\_expiration, transition. | `list(any)` | `[]` | no |
 | <a name="input_logging"></a> [logging](#input\_logging) | Access logging configuration. Set to null to disable logging. | <pre>object({<br/>    target_bucket = string<br/>    target_prefix = string<br/>  })</pre> | `null` | no |
 | <a name="input_name"></a> [name](#input\_name) | The name of the S3 bucket | `string` | n/a | yes |
