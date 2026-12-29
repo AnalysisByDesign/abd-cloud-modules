@@ -74,6 +74,7 @@ No modules.
 | <a name="input_min_size"></a> [min\_size](#input\_min\_size) | Minimum size of the autoscaling group | `string` | `"1"` | no |
 | <a name="input_name"></a> [name](#input\_name) | The name prefix of the EC2 instances | `string` | n/a | yes |
 | <a name="input_protect_from_scale_in"></a> [protect\_from\_scale\_in](#input\_protect\_from\_scale\_in) | Protect new instances from scale in. Required by ECS capacity providers with managed termination protection | `bool` | `false` | no |
+| <a name="input_spot_instance_types"></a> [spot\_instance\_types](#input\_spot\_instance\_types) | Run the group on Spot only, choosing from these instance types (they override the launch template's). null runs the launch template's type On-Demand. There is no fallback to On-Demand | `list(string)` | `null` | no |
 | <a name="input_subnet_ids"></a> [subnet\_ids](#input\_subnet\_ids) | The VPC subnet ids to deploy instances into | `list(string)` | n/a | yes |
 | <a name="input_tag_map"></a> [tag\_map](#input\_tag\_map) | A list of tag maps to add to all resources | `list(any)` | n/a | yes |
 | <a name="input_target_group_arns"></a> [target\_group\_arns](#input\_target\_group\_arns) | Load balancer arns to attach instances to | `list(string)` | `[]` | no |

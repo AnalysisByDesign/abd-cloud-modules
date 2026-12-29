@@ -9,10 +9,41 @@ resource "aws_autoscaling_group" "asg" {
 
   # launch_configuration = "${var.launch_configuration}"
 
-  launch_template {
-    id      = var.launch_template_id
-    version = var.launch_template_version
+  # One or the other: a mixed instances policy carries the launch template itself
+  dynamic "launch_template" {
+    for_each = var.spot_instance_types == null ? [1] : []
+    content {
+      id      = var.launch_template_id
+      version = var.launch_template_version
+    }
   }
+
+  # Spot only. An ASG does not fall back to On-Demand when Spot has no capacity
+  dynamic "mixed_instances_policy" {
+    for_each = var.spot_instance_types == null ? [] : [1]
+    content {
+      launch_template {
+        launch_template_specification {
+          launch_template_id = var.launch_template_id
+          version            = var.launch_template_version
+        }
+
+        dynamic "override" {
+          for_each = var.spot_instance_types
+          content {
+            instance_type = override.value
+          }
+        }
+      }
+
+      instances_distribution {
+        on_demand_base_capacity                  = 0
+        on_demand_percentage_above_base_capacity = 0
+        spot_allocation_strategy                 = "price-capacity-optimized"
+      }
+    }
+  }
+
   min_size                  = var.min_size
   desired_capacity          = var.desired_capacity
   max_size                  = var.max_size
