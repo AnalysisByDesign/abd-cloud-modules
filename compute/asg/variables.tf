@@ -182,3 +182,14 @@ variable "enabled_metrics" {
     "GroupTotalInstances",
   ]
 }
+
+variable "spot_instance_types" {
+  description = "Run the group on Spot only, choosing from these instance types (they override the launch template's). null runs the launch template's type On-Demand. There is no fallback to On-Demand"
+  type        = list(string)
+  default     = null
+
+  validation {
+    condition     = var.spot_instance_types == null || length(coalesce(var.spot_instance_types, [])) > 0
+    error_message = "spot_instance_types must be null or name at least one instance type."
+  }
+}
