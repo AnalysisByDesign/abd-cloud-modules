@@ -35,7 +35,7 @@ module "app_lt" {
 
 | Name | Version |
 | ---- | ------- |
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.73.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.75.0 |
 
 ## Modules
 
@@ -63,6 +63,7 @@ No modules.
 | <a name="input_name"></a> [name](#input\_name) | The name prefix of the EC2 instances | `string` | n/a | yes |
 | <a name="input_require_public_ip"></a> [require\_public\_ip](#input\_require\_public\_ip) | Do the EC2 resources need a public IP (auto-assigned on the primary network interface) | `bool` | `false` | no |
 | <a name="input_security_group_ids"></a> [security\_group\_ids](#input\_security\_group\_ids) | A list of security group ids for the auto-scaling instance | `list(string)` | n/a | yes |
+| <a name="input_shutdown_behavior"></a> [shutdown\_behavior](#input\_shutdown\_behavior) | What a shutdown from inside the instance does: stop or terminate. An Auto Scaling group cannot launch Spot instances with stop | `string` | `"stop"` | no |
 | <a name="input_ssh_key_name"></a> [ssh\_key\_name](#input\_ssh\_key\_name) | SSH key name to apply | `string` | `""` | no |
 | <a name="input_user_data_script"></a> [user\_data\_script](#input\_user\_data\_script) | User data script to inject into the launch template | `string` | `""` | no |
 
