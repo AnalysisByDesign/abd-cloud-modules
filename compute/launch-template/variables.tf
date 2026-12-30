@@ -96,3 +96,14 @@ variable "detailed_monitoring" {
   type        = bool
   default     = false
 }
+
+variable "shutdown_behavior" {
+  description = "What a shutdown from inside the instance does: stop or terminate. An Auto Scaling group cannot launch Spot instances with stop"
+  type        = string
+  default     = "stop"
+
+  validation {
+    condition     = contains(["stop", "terminate"], var.shutdown_behavior)
+    error_message = "shutdown_behavior must be stop or terminate."
+  }
+}

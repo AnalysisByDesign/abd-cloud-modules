@@ -8,7 +8,7 @@ resource "aws_launch_template" "this" {
   instance_type                        = var.ec2_instance_type
   disable_api_termination              = var.disable_api_termination
   ebs_optimized                        = true
-  instance_initiated_shutdown_behavior = "stop"
+  instance_initiated_shutdown_behavior = var.shutdown_behavior
   key_name                             = var.ssh_key_name
 
   # Security groups move onto the network interface when a public IP is requested,
